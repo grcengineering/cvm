@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cvm-core",
+    "crates/cvm-memsec",
+    "crates/cvm-provider-github",
+    "crates/cvm-provider-okta",
+    "crates/cvm-storage-keychain",
+    "crates/cvm-cli",
+    "crates/cvm-tui",
+    "crates/cvm-server",
+    "crates/cvm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/grcengineering/cvm"
+
+[workspace.lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+indexing_slicing = "warn"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

@@ -1,0 +1,9 @@
+/target
+*.pem
+*.key
+.env
+!.env.test
+*.swp
+*.swo
+*~
+.DS_Store

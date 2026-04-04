@@ -1,0 +1,25 @@
+[package]
+name = "cvm-memsec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Memory security: mlock wrappers, SecretBytes with ZeroizeOnDrop"
+
+# Cannot inherit workspace lints because this crate allows unsafe_code.
+# All clippy lints replicated from workspace; only unsafe_code differs.
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+indexing_slicing = "warn"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[lints.rust]
+unsafe_code = "allow"
+missing_docs = "warn"

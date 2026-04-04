@@ -1,0 +1,9 @@
+[package]
+name = "cvm-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core engine for CVM: traits, data models, policy, audit"
+
+[lints]
+workspace = true

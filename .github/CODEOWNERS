@@ -1,0 +1,13 @@
+# CVM Supply Chain Security — CODEOWNERS
+# Changes to CI/CD, security config, and dependency policy require security team review.
+
+.github/workflows/         @grcengineering/security
+.github/actions/           @grcengineering/security
+.github/CODEOWNERS         @grcengineering/security
+.github/dependabot.yml     @grcengineering/security
+renovate.json              @grcengineering/security
+deny.toml                  @grcengineering/security
+rust-toolchain.toml        @grcengineering/security
+Dockerfile                 @grcengineering/security
+SECURITY.md                @grcengineering/security
+supply-chain/              @grcengineering/security

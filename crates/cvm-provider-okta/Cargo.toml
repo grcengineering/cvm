@@ -1,0 +1,9 @@
+[package]
+name = "cvm-provider-okta"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CVM provider: Okta OAuth 2.0 client credentials"
+
+[lints]
+workspace = true

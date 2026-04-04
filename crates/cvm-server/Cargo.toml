@@ -1,0 +1,9 @@
+[package]
+name = "cvm-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CVM REST API server via axum with TTL scheduler"
+
+[lints]
+workspace = true

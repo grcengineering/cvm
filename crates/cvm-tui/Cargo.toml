@@ -1,0 +1,9 @@
+[package]
+name = "cvm-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CVM TUI interface via ratatui"
+
+[lints]
+workspace = true
