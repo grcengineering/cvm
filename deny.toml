@@ -1,12 +1,22 @@
+# cargo-deny policy. Schema is cargo-deny v2 (0.18+): the v1 keys this file
+# used to carry — `advisories.vulnerability`, `licenses.unlicensed`,
+# `licenses.copyleft` — were removed upstream, and `advisories.unmaintained`
+# became a SCOPE, not a severity. cargo-deny 0.19.4 refuses to deserialize the
+# old shape at all, so the `deny` job in .github/workflows/security.yml could
+# never have run. Same intent, expressed in the schema the tool reads:
+#   * vulnerabilities are denied by default in v2 (no key needed);
+#   * anything absent from `licenses.allow` is denied, so copyleft and
+#     unlicensed crates are refused by construction.
+
 [advisories]
-vulnerability = "deny"
-unmaintained = "warn"
+# "all" is the strongest scope: an unmaintained advisory anywhere in the graph,
+# direct or transitive, is a finding. (The old `= "warn"` had no v2 equivalent;
+# v2 has no warn level, so this tightens rather than relaxes.)
+unmaintained = "all"
 yanked = "deny"
 
 [licenses]
-unlicensed = "deny"
 allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib"]
-copyleft = "deny"
 
 [bans]
 wildcards = "deny"
