@@ -19,13 +19,15 @@ github_repo = "grcengineering/cvm"
 [controls.secrets]
 enabled = true
 trufflehog = true
-# Strongest-tool-only policy: TruffleHog is the sole credential scanner here.
-# It verifies candidate secrets against the issuing provider (live-credential
-# proof), where Gitleaks only pattern-matches. Two engines on the same surface
-# buys redundancy of *detection* but not of *verification*, and the weaker one
-# supplies the false positives. Additionally, gitleaks-action requires a paid
-# license for organization-owned repositories, which this repo is.
-gitleaks = false
+# Both engines run: TruffleHog verifies candidate secrets against the issuing
+# provider (live-credential proof) and drops anything it cannot verify, while
+# Gitleaks pattern-matches broadly and catches generic/unverifiable secrets
+# (e.g. a plausible api_key literal, or a key format no provider-verification
+# call exists for) that TruffleHog's verified/unknown filter lets through. The
+# gitleaks-action is not used here: it requires a paid license for
+# organization-owned repositories; CI instead runs the MIT-licensed gitleaks
+# binary directly (pinned release, checksum-verified before execution).
+gitleaks = true
 pre_push_range_scan = true
 
 # CommitSigningGuard: Hardware-backed, human-only signing enforced on protected branches at pre-push
