@@ -1,13 +1,30 @@
 # CVM Supply Chain Security — CODEOWNERS
-# Changes to CI/CD, security config, and dependency policy require security team review.
+# Changes to CI/CD, security config, and dependency policy require security review.
+#
+# OWNER CORRECTION (2026-09-12): every rule in this file previously named
+# @grcengineering/security, a team that does not exist. GitHub's own
+# `GET /repos/grcengineering/cvm/codeowners/errors` returned "Unknown owner" for
+# all ten lines, which means NO rule matched anyone and the file was inert —
+# including the branch-protection "require review from Code Owners" path.
+# Rules now name @p4gs, who has admin on this repository, so they actually bind.
+# If a real @grcengineering/security team is created (publicly visible, with
+# write access here), swap the owner back and re-check the errors endpoint.
 
-.github/workflows/         @grcengineering/security
-.github/actions/           @grcengineering/security
-.github/CODEOWNERS         @grcengineering/security
-.github/dependabot.yml     @grcengineering/security
-renovate.json              @grcengineering/security
-deny.toml                  @grcengineering/security
-rust-toolchain.toml        @grcengineering/security
-Dockerfile                 @grcengineering/security
-SECURITY.md                @grcengineering/security
-supply-chain/              @grcengineering/security
+.github/                   @p4gs
+.github/workflows/         @p4gs
+.github/actions/           @p4gs
+.github/CODEOWNERS         @p4gs
+.github/dependabot.yml     @p4gs
+renovate.json5             @p4gs
+deny.toml                  @p4gs
+rust-toolchain.toml        @p4gs
+Dockerfile                 @p4gs
+SECURITY.md                @p4gs
+supply-chain/              @p4gs
+
+# sscs-bootstrapper policy surface — the files that decide which controls run,
+# who may sign, and which packages are approved. Treat as security config.
+.sscsb/                    @p4gs
+security-insights.yml      @p4gs
+.trufflehog.yaml           @p4gs
+Cargo.lock                 @p4gs
